@@ -41,10 +41,10 @@ export default function Dashboard() {
   if (!data) return error ? <Notice error>{error}</Notice> : <p role="status">Loading providers…</p>;
 
   const pages = Math.max(1, ...data.providers.map(provider => Math.ceil(provider.count / data.limit)));
-  function pagination() {
-    return <div className="pagination"><button className="secondary" disabled={page <= 1}
-      onClick={() => setPage(page - 1)}>Previous</button><span>Page {page} of {pages}</span>
-      <button className="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button></div>;
+  function pagination(label) {
+    return <nav className="pagination" aria-label={label}><button className="secondary" disabled={page <= 1}
+      onClick={() => setPage(page - 1)}>Previous</button><span aria-live="polite">Page {page} of {pages}</span>
+      <button className="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button></nav>;
   }
 
   const totals = [
@@ -66,7 +66,7 @@ export default function Dashboard() {
       <span className={error ? 'live reconnecting' : 'live'}><span aria-hidden="true" />{error ? 'Reconnecting' : 'Updates every 3 seconds'}</span>
     </div>
     {error && <Notice error>{error}</Notice>}
-    {pages > 1 && pagination()}
+    {pages > 1 && pagination('Provider pages, top')}
     <div className="provider-grid">
       {data.providers.map(provider => <article key={provider.id} className="panel provider">
         <div className="row between provider-head">
@@ -91,6 +91,6 @@ export default function Dashboard() {
         </li>)}</ul> : <p className="empty">No matching enquiries on this page.</p>}
       </article>)}
     </div>
-    {pages > 1 && pagination()}
+    {pages > 1 && pagination('Provider pages, bottom')}
   </div>;
 }
