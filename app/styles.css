@@ -215,3 +215,5 @@ summary { cursor: pointer; font-weight: 650; }
 
 .operation-progress { display: flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 650; }
 .operation-progress span { width: 9px; height: 9px; border-radius: 50%; background: #708d45; }
+
+.tag.failed { background: #fae9e6; color: #862e28; }

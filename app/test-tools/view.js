@@ -156,7 +156,9 @@ export default function Tools() {
       <h2>Payment history</h2>
       {data.payments.length ? <Table label="Payment history" headings={['Payment', 'Provider', 'Status', 'Created']}>
         {data.payments.map(payment => <tr key={payment.id}><td className="reference">{payment.id}</td>
-          <td>Provider {payment.provider_id}</td><td>{payment.status}</td><td>{formatDate(payment.created_at)}</td></tr>)}
+          <td>Provider {payment.provider_id}</td><td><span className={
+            payment.status === 'succeeded' ? 'tag' : payment.status === 'failed' ? 'tag failed' : 'tag neutral'
+          }>{payment.status}</span></td><td>{formatDate(payment.created_at)}</td></tr>)}
       </Table> : <p className="empty">No payments recorded.</p>}
       <h3>Webhook event history</h3>
       {data.events.length ? <Table label="Webhook event history" headings={['Event', 'Payment', 'Outcome', 'Disposition', 'Received']}>
