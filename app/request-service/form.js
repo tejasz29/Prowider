@@ -6,6 +6,7 @@ import { Notice, request } from '../client';
 export default function EnquiryForm() {
   const [services, setServices] = useState([]);
   const [loadingError, setLoadingError] = useState('');
+  const [serviceAttempt, setServiceAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -13,10 +14,13 @@ export default function EnquiryForm() {
   useEffect(() => {
     const controller = new AbortController();
     request('/api/services', null, { signal: controller.signal })
-      .then(data => setServices(data.services))
+      .then(data => {
+        setServices(data.services);
+        setLoadingError('');
+      })
       .catch(failure => { if (failure.name !== 'AbortError') setLoadingError(failure.message); });
     return () => controller.abort();
-  }, []);
+  }, [serviceAttempt]);
 
   async function submit(event) {
     event.preventDefault();
@@ -49,7 +53,10 @@ export default function EnquiryForm() {
         </select>
       </label>
     </div>
-    {loadingError && <Notice error>Service options could not load. {loadingError}</Notice>}
+    {loadingError && <Notice error><div className="row between">
+      <span>Service options could not load. You can still submit an unclassified enquiry.</span>
+      <button type="button" className="secondary" onClick={() => setServiceAttempt(attempt => attempt + 1)}>Retry options</button>
+    </div></Notice>}
     <label>Description of the requirement<textarea name="description" rows={5} maxLength={1500}
       placeholder="Briefly describe the work you need help with." required /></label>
     {error && <Notice error>{error}</Notice>}
