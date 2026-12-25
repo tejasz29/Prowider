@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 export async function request(path, data, options = {}) {
   const response = await fetch(path, {
@@ -20,6 +20,7 @@ export function Notice({ children, error = false }) {
 export function ReviewerGate({ onAccess }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const keyField = useRef(null);
   async function signIn(event) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
@@ -30,15 +31,16 @@ export function ReviewerGate({ onAccess }) {
       onAccess();
     } catch (failure) {
       setError(failure.message);
+      keyField.current?.focus();
     } finally {
       setBusy(false);
     }
   }
-  return <form className="panel gate stack" onSubmit={signIn}>
+  return <form className="panel gate stack" onSubmit={signIn} aria-labelledby="reviewer-heading">
     <span className="gate-icon" aria-hidden="true">↳</span>
-    <h2>Reviewer access</h2>
+    <h2 id="reviewer-heading">Reviewer access</h2>
     <p className="muted">Enter the reviewer key to open the shared demo workspace.</p>
-    <label>Reviewer key<input type="password" name="key" autoComplete="current-password" required /></label>
+    <label>Reviewer key<input ref={keyField} type="password" name="key" autoComplete="current-password" autoCapitalize="none" spellCheck={false} required /></label>
     {error && <Notice error>{error}</Notice>}
     <div><button className="submit-button" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}<span aria-hidden="true">↗</span></button></div>
   </form>;
