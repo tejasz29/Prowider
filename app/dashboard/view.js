@@ -88,7 +88,9 @@ export default function Dashboard() {
           <div className="row between"><strong>{lead.customer_name}</strong><span className="tag neutral">{lead.service}</span></div>
           <p className="muted">{lead.mobile} · {lead.city} · {formatDate(lead.received_at)}</p>
           <p>{lead.description}</p>
-        </li>)}</ul> : <p className="empty">No matching enquiries on this page.</p>}
+        </li>)}</ul> : <p className="empty">{provider.count > 0
+          ? 'No matching enquiries on this page.'
+          : search.trim() || service ? 'No enquiries match the selected filters.' : 'No enquiries received yet.'}</p>}
       </article>)}
     </div>
     {pages > 1 && pagination('Provider pages, bottom')}
