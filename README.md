@@ -8,7 +8,7 @@ Prowider collects service enquiries and assigns each eligible enquiry to three p
 | `/dashboard` | Reviewer key | View all eight providers, quotas and assigned enquiries. Updates every three seconds |
 | `/test-tools` | Reviewer key | Generate concurrent leads, simulate payments, inspect pending work and retry notifications |
 
-The dashboard and test panel share a reviewer session. Use fictional customer information. Share the reviewer key with evaluators privately.
+The dashboard and test panel share a reviewer session. The dashboard shows live capacity totals above the provider cards, and the test panel has links to jump to each operation and history table. Use fictional customer information. Share the reviewer key with evaluators privately.
 
 ## Install and run
 
@@ -34,7 +34,7 @@ Open [the local enquiry form](http://localhost:3000/request-service). Use `pnpm 
 1. Push this directory to the root of a GitHub repository accessible to both the evaluator and Railway.
 2. Create a Railway project, add a PostgreSQL service with persistent storage, and deploy the repository as a separate app service. Leave PostgreSQL on the private network.
 3. Set `DATABASE_URL` on the app service to `${{Postgres.DATABASE_URL}}`. Replace `Postgres` with the database service name if it differs. Set new `REVIEWER_KEY` and `WEBHOOK_SECRET` values on the app service.
-4. Deploy the app. [railway.toml](railway.toml) runs `pnpm build`, applies the database migration before release, starts Next.js on the Railway-provided port, and checks `/api/health`. The migration seeds the provider matrix once and preserves application data on redeploy.
+4. Deploy the app using the commands in [railway.toml](railway.toml). If Railway leaves the deployment commands blank, set `pnpm db:migrate` as the pre-deploy command, `pnpm start` as the start command, and `/api/health` as the health check path in the app service settings. The migration seeds the provider matrix once and preserves application data on redeploy.
 5. Generate a domain under the app service's networking settings. Verify the health endpoint returns `{"status":"ok"}`, then sign into the dashboard and exercise the test panel.
 
 [Railway Next.js guide](https://railway.com/guides/nextjs) · [Railway PostgreSQL guide](https://docs.railway.com/databases/postgresql)
