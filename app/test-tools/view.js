@@ -115,7 +115,9 @@ export default function Tools() {
           disabled={busy} onClick={() => act({ action, providerId, paymentId }, label)}>{label}</button>)}</div>
       </section>
     </div>
-    {busy && <p role="status">Running operation…</p>}
+    {busy && <p className="operation-progress" role="status">
+      <span aria-hidden="true" />Running operation…
+    </p>}
     {error && <Notice error>{error}</Notice>}
     {result && <section className="panel stack operation-result" aria-live="polite">
       <h2>{result.label}</h2>

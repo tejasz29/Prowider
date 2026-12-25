@@ -212,3 +212,6 @@ summary { cursor: pointer; font-weight: 650; }
 .skip-link:focus { transform: translateY(0); }
 
 .filter-feedback { color: var(--muted); font-size: .86rem; }
+
+.operation-progress { display: flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 650; }
+.operation-progress span { width: 9px; height: 9px; border-radius: 50%; background: #708d45; }
