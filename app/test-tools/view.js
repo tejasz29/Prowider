@@ -10,8 +10,8 @@ const paymentActions = [
   ['payment-invalid', 'Invalid signature'],
 ];
 
-function Table({ headings, children }) {
-  return <div className="table-wrap"><table><thead><tr>{headings.map(heading =>
+function Table({ label, headings, children }) {
+  return <div className="table-wrap" tabIndex={0} role="region" aria-label={label}><table><thead><tr>{headings.map(heading =>
     <th key={heading} scope="col">{heading}</th>)}</tr></thead><tbody>{children}</tbody></table></div>;
 }
 
@@ -128,7 +128,7 @@ export default function Tools() {
     </section>}
     <section id="provider-quotas" className="panel stack">
       <div className="row between"><h2>Provider quotas</h2><button className="secondary" disabled={busy} onClick={refresh}>Refresh status</button></div>
-      <Table headings={['Provider', 'Eligibility', 'Monthly quota', 'Received this month', 'Subscription balance', 'Remaining', 'Subscription']}>
+      <Table label="Provider quotas" headings={['Provider', 'Eligibility', 'Monthly quota', 'Received this month', 'Subscription balance', 'Remaining', 'Subscription']}>
         {data.quotas.map(provider => <tr key={provider.id}><th scope="row">{provider.name}</th><td>{provider.active ? 'Active' : 'Inactive'}</td>
           <td>{provider.monthly_quota}</td><td>{provider.received}</td><td>{provider.balance}</td><td>{provider.remaining}</td>
           <td>{provider.subscription_active ? 'Active' : 'Baseline'}</td></tr>)}
@@ -137,14 +137,14 @@ export default function Tools() {
     <section id="pending-allocations" className="panel stack">
       <div className="row between"><h2>Pending allocations</h2><button className="secondary" disabled={busy}
         onClick={() => retry('retry-allocations', 'Allocation retry completed')}>Retry allocations</button></div>
-      {data.pending.length ? <Table headings={['Customer', 'Service', 'Reason', 'Submitted', 'Action']}>
+      {data.pending.length ? <Table label="Pending allocations" headings={['Customer', 'Service', 'Reason', 'Submitted', 'Action']}>
         {data.pending.map(item => <PendingRow key={item.id} item={item} busy={busy} run={run} />)}
       </Table> : <p className="empty">No enquiries waiting for allocation.</p>}
     </section>
     <section id="outstanding-notifications" className="panel stack">
       <div className="row between"><h2>Outstanding notifications</h2><button className="secondary" disabled={busy}
         onClick={() => retry('retry-notifications', 'Notification retry completed')}>Retry notifications</button></div>
-      {data.notifications.length ? <Table headings={['Enquiry', 'Provider', 'Status', 'Attempts', 'Last error']}>
+      {data.notifications.length ? <Table label="Outstanding notifications" headings={['Enquiry', 'Provider', 'Status', 'Attempts', 'Last error']}>
         {data.notifications.map(job => <tr key={job.enquiry_id + job.provider_id}>
           <td className="reference">{job.enquiry_id}</td><td>Provider {job.provider_id}</td><td>{job.status}</td><td>{job.attempts}</td>
           <td>{job.last_error || '—'}</td></tr>)}
@@ -152,12 +152,12 @@ export default function Tools() {
     </section>
     <section id="payment-history" className="panel stack">
       <h2>Payment history</h2>
-      {data.payments.length ? <Table headings={['Payment', 'Provider', 'Status', 'Created']}>
+      {data.payments.length ? <Table label="Payment history" headings={['Payment', 'Provider', 'Status', 'Created']}>
         {data.payments.map(payment => <tr key={payment.id}><td className="reference">{payment.id}</td>
           <td>Provider {payment.provider_id}</td><td>{payment.status}</td><td>{formatDate(payment.created_at)}</td></tr>)}
       </Table> : <p className="empty">No payments recorded.</p>}
       <h3>Webhook event history</h3>
-      {data.events.length ? <Table headings={['Event', 'Payment', 'Outcome', 'Disposition', 'Received']}>
+      {data.events.length ? <Table label="Webhook event history" headings={['Event', 'Payment', 'Outcome', 'Disposition', 'Received']}>
         {data.events.map(event => <tr key={event.id}><td className="reference">{event.id}</td><td className="reference">{event.payment_id}</td>
           <td>{event.outcome}</td><td>{event.disposition.replaceAll('_', ' ')}</td><td>{formatDate(event.received_at)}</td></tr>)}
       </Table> : <p className="empty">No verified webhook events recorded.</p>}
