@@ -210,3 +210,5 @@ summary { cursor: pointer; font-weight: 650; }
   font-weight: 700;
 }
 .skip-link:focus { transform: translateY(0); }
+
+.filter-feedback { color: var(--muted); font-size: .86rem; }

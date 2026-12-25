@@ -65,6 +65,10 @@ export default function Dashboard() {
       </select></label>
       <span className={error ? 'live reconnecting' : 'live'}><span aria-hidden="true" />{error ? 'Reconnecting' : 'Updates every 3 seconds'}</span>
     </div>
+    {(search || service) && <div className="row between filter-feedback">
+      <span aria-live="polite">{data.providers.reduce((sum, provider) => sum + provider.count, 0)} matching assignments</span>
+      <button type="button" className="secondary" onClick={() => { setSearch(''); setService(''); setPage(1); }}>Clear filters</button>
+    </div>}
     {error && <Notice error>{error}</Notice>}
     {pages > 1 && pagination('Provider pages, top')}
     <div className="provider-grid">
