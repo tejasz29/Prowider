@@ -34,14 +34,14 @@ export default function EnquiryForm() {
     }
   }
 
-  return <form className="panel enquiry-form" onSubmit={submit} aria-labelledby="enquiry-details">
+  return <form className="panel enquiry-form" onSubmit={submit} aria-labelledby="enquiry-details" aria-describedby="enquiry-guide demo-note">
     <div className="form-heading">
       <h2 id="enquiry-details">Enquiry details</h2>
-      <p className="muted">Enter your contact information and describe the work.</p>
+      <p id="enquiry-guide" className="muted">Enter your contact information and describe the work.</p>
     </div>
     <div className="form-grid">
       <label>Customer name<input name="name" autoComplete="name" placeholder="e.g. Alex Patel" maxLength={100} required /></label>
-      <label>Mobile number<input name="mobile" type="tel" autoComplete="tel" placeholder="e.g. 9999999999" maxLength={40} required /></label>
+      <label>Mobile number<input name="mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 9999999999" maxLength={40} required /></label>
       <label>City<input name="city" autoComplete="address-level2" placeholder="e.g. Pune" maxLength={100} required /></label>
       <label>Service type <span className="muted">(optional)</span>
         <select name="serviceId"><option value="">Select a service</option>
@@ -59,10 +59,10 @@ export default function EnquiryForm() {
       <small className="reference">Reference {result.id}</small>
     </Notice>}
     <div className="form-footer">
-      <button className="submit-button" disabled={busy}>
+      <button className="submit-button" type="submit" disabled={busy}>
         {busy ? 'Submitting…' : 'Submit enquiry'}<span aria-hidden="true">↗</span>
       </button>
-      <p className="demo-note">Evaluation demo. Please use fictional contact details.</p>
+      <p id="demo-note" className="demo-note">Evaluation demo. Please use fictional contact details.</p>
     </div>
   </form>;
 }
