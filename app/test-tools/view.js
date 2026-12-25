@@ -79,8 +79,16 @@ export default function Tools() {
   if (!data) return error ? <Notice error>{error}</Notice> : <p role="status">Loading evaluation tools…</p>;
 
   return <div className="stack">
+    <nav className="section-links" aria-label="Test tool sections">
+      <a href="#lead-generation">Lead generation</a>
+      <a href="#payment-simulation">Payments</a>
+      <a href="#provider-quotas">Quotas</a>
+      <a href="#pending-allocations">Pending allocations</a>
+      <a href="#outstanding-notifications">Notifications</a>
+      <a href="#payment-history">History</a>
+    </nav>
     <div className="tool-grid">
-      <section className="panel stack">
+      <section id="lead-generation" className="panel stack">
         <h2>Generate test leads</h2>
         <label>Service<select value={serviceId} onChange={event => setService(event.target.value)}>
           <option value="mixed">Mixed services</option>{[1, 2, 3].map(id => <option key={id} value={id}>Service {id}</option>)}
@@ -91,7 +99,7 @@ export default function Tools() {
           disabled={busy} onClick={() => act({ action: 'generate', count, serviceId, failNotification }, 'Lead generation completed')}>
           {count === 1 ? 'Generate one' : 'Generate ' + count}</button>)}</div>
       </section>
-      <section className="panel stack">
+      <section id="payment-simulation" className="panel stack">
         <h2>Simulate payments</h2>
         <label>Provider<select value={providerId} onChange={event => { setProvider(Number(event.target.value)); setPayment(''); }}>
           {data.quotas.map(provider => <option key={provider.id} value={provider.id}>{provider.name}</option>)}
@@ -109,7 +117,7 @@ export default function Tools() {
     </div>
     {busy && <p role="status">Running operation…</p>}
     {error && <Notice error>{error}</Notice>}
-    {result && <section className="panel stack" aria-live="polite">
+    {result && <section className="panel stack operation-result" aria-live="polite">
       <h2>{result.label}</h2>
       {result.details.summary && <p>{result.details.summary.allocated} allocated · {result.details.summary.pending} pending · {result.details.summary.error} errors</p>}
       {result.details.outcomes && <ul>{result.details.outcomes.map((outcome, index) => <li key={index}>
@@ -118,7 +126,7 @@ export default function Tools() {
       <details open={!result.details.summary && !result.details.outcomes}><summary>Result details</summary>
         <pre>{JSON.stringify(result.details, null, 2)}</pre></details>
     </section>}
-    <section className="panel stack">
+    <section id="provider-quotas" className="panel stack">
       <div className="row between"><h2>Provider quotas</h2><button className="secondary" disabled={busy} onClick={refresh}>Refresh status</button></div>
       <Table headings={['Provider', 'Eligibility', 'Monthly quota', 'Received this month', 'Subscription balance', 'Remaining', 'Subscription']}>
         {data.quotas.map(provider => <tr key={provider.id}><th scope="row">{provider.name}</th><td>{provider.active ? 'Active' : 'Inactive'}</td>
@@ -126,14 +134,14 @@ export default function Tools() {
           <td>{provider.subscription_active ? 'Active' : 'Baseline'}</td></tr>)}
       </Table>
     </section>
-    <section className="panel stack">
+    <section id="pending-allocations" className="panel stack">
       <div className="row between"><h2>Pending allocations</h2><button className="secondary" disabled={busy}
         onClick={() => retry('retry-allocations', 'Allocation retry completed')}>Retry allocations</button></div>
       {data.pending.length ? <Table headings={['Customer', 'Service', 'Reason', 'Submitted', 'Action']}>
         {data.pending.map(item => <PendingRow key={item.id} item={item} busy={busy} run={run} />)}
       </Table> : <p className="empty">No enquiries waiting for allocation.</p>}
     </section>
-    <section className="panel stack">
+    <section id="outstanding-notifications" className="panel stack">
       <div className="row between"><h2>Outstanding notifications</h2><button className="secondary" disabled={busy}
         onClick={() => retry('retry-notifications', 'Notification retry completed')}>Retry notifications</button></div>
       {data.notifications.length ? <Table headings={['Enquiry', 'Provider', 'Status', 'Attempts', 'Last error']}>
@@ -142,7 +150,7 @@ export default function Tools() {
           <td>{job.last_error || '—'}</td></tr>)}
       </Table> : <p className="empty">No outstanding notifications.</p>}
     </section>
-    <section className="panel stack">
+    <section id="payment-history" className="panel stack">
       <h2>Payment history</h2>
       {data.payments.length ? <Table headings={['Payment', 'Provider', 'Status', 'Created']}>
         {data.payments.map(payment => <tr key={payment.id}><td className="reference">{payment.id}</td>

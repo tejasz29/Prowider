@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Navigation from './navigation';
 import './styles.css';
 
 export const metadata = {
@@ -9,12 +10,8 @@ export const metadata = {
 export default function Layout({ children }) {
   return <html lang="en"><body>
     <header className="site-header"><div className="shell topbar">
-      <Link className="brand" href="/request-service"><span className="brand-mark" aria-hidden="true">P</span>Prowider</Link>
-      <nav aria-label="Main navigation">
-        <Link href="/request-service">Request service</Link>
-        <Link href="/dashboard">Dashboard</Link>
-        <Link href="/test-tools">Test tools</Link>
-      </nav>
+      <Link className="brand" href="/request-service"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>Prowider</Link>
+      <Navigation />
     </div></header>
     <main className="shell main">{children}</main>
   </body></html>;

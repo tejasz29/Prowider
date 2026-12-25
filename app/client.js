@@ -35,11 +35,12 @@ export function ReviewerGate({ onAccess }) {
     }
   }
   return <form className="panel gate stack" onSubmit={signIn}>
+    <span className="gate-icon" aria-hidden="true">↳</span>
     <h2>Reviewer access</h2>
     <p className="muted">Enter the reviewer key to open the shared demo workspace.</p>
     <label>Reviewer key<input type="password" name="key" autoComplete="current-password" required /></label>
     {error && <Notice error>{error}</Notice>}
-    <div><button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></div>
+    <div><button className="submit-button" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}<span aria-hidden="true">↗</span></button></div>
   </form>;
 }
 

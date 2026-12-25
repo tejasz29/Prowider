@@ -34,8 +34,11 @@ export default function EnquiryForm() {
     }
   }
 
-  return <form className="panel stack" onSubmit={submit}>
-    <h2>Enquiry details</h2>
+  return <form className="panel enquiry-form" onSubmit={submit} aria-labelledby="enquiry-details">
+    <div className="form-heading">
+      <h2 id="enquiry-details">Enquiry details</h2>
+      <p className="muted">Enter your contact information and describe the work.</p>
+    </div>
     <div className="form-grid">
       <label>Customer name<input name="name" autoComplete="name" placeholder="e.g. Alex Patel" maxLength={100} required /></label>
       <label>Mobile number<input name="mobile" type="tel" autoComplete="tel" placeholder="e.g. 9999999999" maxLength={40} required /></label>
@@ -55,6 +58,11 @@ export default function EnquiryForm() {
       : 'Enquiry submitted and waiting for allocation.'}
       <small className="reference">Reference {result.id}</small>
     </Notice>}
-    <div><button disabled={busy}>{busy ? 'Submitting…' : 'Submit enquiry'}</button></div>
+    <div className="form-footer">
+      <button className="submit-button" disabled={busy}>
+        {busy ? 'Submitting…' : 'Submit enquiry'}<span aria-hidden="true">↗</span>
+      </button>
+      <p className="demo-note">Evaluation demo. Please use fictional contact details.</p>
+    </div>
   </form>;
 }

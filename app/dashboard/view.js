@@ -47,23 +47,35 @@ export default function Dashboard() {
       <button className="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button></div>;
   }
 
+  const totals = [
+    ['Active providers', data.providers.filter(provider => provider.active).length],
+    ['Assignments this month', data.providers.reduce((sum, provider) => sum + provider.monthly_received, 0)],
+    ['Remaining active capacity', data.providers.reduce((sum, provider) => sum + (provider.active ? provider.remaining : 0), 0)],
+  ];
+
   return <div className="stack">
+    <dl className="overview" aria-label="Provider network overview">
+      {totals.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
     <div className="panel toolbar">
       <label>Search enquiries<input type="search" placeholder="Name, mobile, city or description" value={search}
         onChange={event => { setSearch(event.target.value); setPage(1); }} /></label>
       <label>Service filter<select value={service} onChange={event => { setService(event.target.value); setPage(1); }}>
         <option value="">All services</option>{[1, 2, 3].map(id => <option key={id} value={id}>Service {id}</option>)}
       </select></label>
-      <span className="live"><span aria-hidden="true" />{error ? 'Reconnecting' : 'Updates every 3 seconds'}</span>
+      <span className={error ? 'live reconnecting' : 'live'}><span aria-hidden="true" />{error ? 'Reconnecting' : 'Updates every 3 seconds'}</span>
     </div>
     {error && <Notice error>{error}</Notice>}
     {pages > 1 && pagination()}
     <div className="provider-grid">
       {data.providers.map(provider => <article key={provider.id} className="panel provider">
-        <div className="row between"><h2>{provider.name}</h2>
+        <div className="row between provider-head">
+          <div className="provider-identity">
+            <span className="provider-avatar" aria-hidden="true">P{provider.id}</span>
+            <div><h2>{provider.name}</h2><p className="muted services">{provider.services.join(' · ')}</p></div>
+          </div>
           <span className={provider.active ? 'tag' : 'tag neutral'}>{provider.active ? 'Eligible' : 'Inactive'}</span>
         </div>
-        <p className="muted services">{provider.services.join(' · ')}</p>
         <dl className="metrics">
           <div><dt>Monthly quota</dt><dd>{provider.monthly_quota}</dd></div>
           <div><dt>Total received</dt><dd>{provider.total}</dd></div>
