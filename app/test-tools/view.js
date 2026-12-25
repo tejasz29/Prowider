@@ -75,6 +75,8 @@ export default function Tools() {
 
   const act = (payload, label) => run('/api/test-tools', payload, label);
   const retry = (action, label) => act({ action }, label);
+  const notifications = result?.details.notifications ??
+    (result?.details.skipped !== undefined ? result.details : null);
   if (locked) return <ReviewerGate onAccess={refresh} />;
   if (!data) return error ? <Notice error>{error}</Notice> : <p role="status">Loading evaluation tools…</p>;
 
@@ -122,6 +124,9 @@ export default function Tools() {
     {result && <section className="panel stack operation-result" aria-live="polite">
       <h2>{result.label}</h2>
       {result.details.summary && <p>{result.details.summary.allocated} allocated · {result.details.summary.pending} pending · {result.details.summary.error} errors</p>}
+      {notifications && <p className="muted">
+        Notifications · {notifications.sent} sent · {notifications.failed} failed · {notifications.skipped} skipped
+      </p>}
       {result.details.outcomes && <ul>{result.details.outcomes.map((outcome, index) => <li key={index}>
         Attempt {index + 1} · HTTP {outcome.httpStatus} · {outcome.status || outcome.reason?.replaceAll('_', ' ') || outcome.error}
       </li>)}</ul>}
