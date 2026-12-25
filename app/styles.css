@@ -196,3 +196,17 @@ summary { cursor: pointer; font-weight: 650; }
 @media (prefers-reduced-motion: reduce) {
   button { transition: none; }
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-150%);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.skip-link:focus { transform: translateY(0); }
